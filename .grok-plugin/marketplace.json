@@ -20,7 +20,7 @@
         "aihelp gitlab",
         "aihelp jenkins"
       ],
-      "version": "0.4.6",
+      "version": "0.4.7",
       "displayName": "AIHelp Bridge"
     }
   ]

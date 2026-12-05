@@ -1,0 +1,4 @@
+interface:
+  display_name: "aihelp-zentao-note"
+  short_description: "AIHelp 禅道备注生成技能。推送当前分支并创建到目标主线的 GitLab MR 作为 AI Review 链接，核对上线站点，输出分环境上线前准备与测试点。"
+  default_prompt: "AIHelp 禅道备注生成技能。推送当前分支并创建到目标主线的 GitLab MR 作为 AI Review 链接，核对上线站点，输出分环境上线前准备与测试点。"
