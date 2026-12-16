@@ -4,7 +4,7 @@
 
 ## 版本号
 
-以根目录 `plugin.json` 的 `version` 为准。升版本时下面全部改成同一个号，改完检索 `0.4.`，这些文件里不能留下更旧的号。
+以根目录 `plugin.json` 的 `version` 为准。升版本用 `python3 scripts/release.py version <x.y.z>`，它会把下面全部改成同一个号，并同步技能副本。提交前运行 `python3 scripts/release.py check`。
 
 - 各端 `plugin.json`：根目录、`.claude-plugin/`、`.codex-plugin/`、`.cursor-plugin/`、`.grok-plugin/`、`plugins/aihelp-bridge/.cursor-plugin/`
 - 市场目录：`.claude-plugin/marketplace.json`、`.grok-plugin/marketplace.json` 里该插件的 `version`；`.cursor-plugin/marketplace.json` 的 `metadata.version`
@@ -34,4 +34,4 @@
 
 Cursor 的 5 项凭据写在插件 Configure，不写本机环境变量。Grok、Codex、Claude 写环境变量。Gemini 在安装时填 settings，不读环境变量。Antigravity（`agy`）读取根目录 `mcp_config.json`，安装后在 `/plugin` 启用并填写 5 项变量。值不要带 `Basic` / `Bearer` / `AccessKey` 前缀。
 
-技能有两份，一起改：`skills/<name>/` 与 `plugins/aihelp-bridge/skills/<name>/`。不要改 `~/.grok/installed-plugins/`、`~/.cursor/plugins/`、`~/.codex/plugins/`。
+技能只改 `skills/<name>/`，再运行 `python3 scripts/release.py sync` 覆盖 `plugins/aihelp-bridge/skills/<name>/`。不要改 `~/.grok/installed-plugins/`、`~/.cursor/plugins/`、`~/.codex/plugins/`。

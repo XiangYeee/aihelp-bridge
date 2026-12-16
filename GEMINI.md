@@ -6,10 +6,12 @@ Skills (activate by task):
 
 - `aihelp-guide`: environment names, platform relationships, MCP routing
 - `aihelp-bug`: bug investigation, evidence, graded conclusion
-- `aihelp-ship`: test-release and merge-notify copy
+- `aihelp-ship`: test release and publish-site lookup
+- `aihelp-zentao-note`: production MR and ZenTao delivery note
 
 When the user mentions AIHelp troubleshooting, logs, tickets, or environments, follow `aihelp-guide` then `aihelp-bug`.
-When the user asks to build or ship to test, follow `aihelp-ship`.
+When the user asks to build or ship to test, or which sites to publish, follow `aihelp-ship`.
+When the user asks for a production MR or a ZenTao delivery note, follow `aihelp-zentao-note`.
 
 MCP 须连公司内网或 VPN。Gemini CLI 不会读取本机环境变量，必须在安装时填写 extension settings，或事后执行 `gemini extensions config aihelp-bridge`。值不要带 Basic / Bearer / AccessKey 前缀。
 

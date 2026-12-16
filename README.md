@@ -12,6 +12,11 @@
 4. `JUMPSERVER_MCP_ACCESSKEY`：JumpServer 个人中心 API Key。填 `id:secret`。
 5. `AIHELP_LANGFUSE_MCP_BASIC`：Langfuse MCP 的 Base64(user:password)。生成方式同第 2 项。
 
+另有 2 项供技能读取：账号平台的条目写着「姓名全拼」和「同wiki密码」时使用。所有客户端都写本机环境变量，不配置不影响 MCP 连接。
+
+- `AGENT_AIHELP_BASIC_USER`：自己的姓名全拼
+- `AGENT_AIHELP_BASIC_PASS`：自己的 wiki 密码
+
 ---
 
 Connect an agent to AIHelp Bridge.
@@ -24,10 +29,11 @@ Included:
 
 - `aihelp-guide`: environment names and platform routing
 - `aihelp-bug`: investigation flow
-- `aihelp-ship`: test release and merge-notify copy
+- `aihelp-ship`: test release and publish-site lookup
+- `aihelp-zentao-note`: production MR and ZenTao delivery note
 - MCP client config for the intranet `aihelp-mcp` gateway
 
-Not included: `aihelp-commit`, dashboard login helpers, localhost process launch, or the MCP server processes themselves.
+Not included: dashboard login helpers, localhost process launch, or the MCP server processes themselves.
 
 ## Prerequisite
 
