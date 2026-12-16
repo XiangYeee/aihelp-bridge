@@ -48,6 +48,15 @@
 - ilocalize 语境下的 `local` 表示 ilocalize local 环境；`国际` 表示 ilocalize 国际生产环境。
 - 查询 ilocalize/go2global 环境、账号、项目、数据库、MongoDB、Consul 或配置时，按 ilocalize 独立规则处理，不要套用 AIHelp 国际环境规则。
 
+## 后台地址
+
+- `test`：`https://local.aihelp.net/console/`
+- `aihelp`：`https://aihelp.net/console/`
+- `aihelpcn`：`https://aihelpcn.net/console/`
+- `intl_prerelease`：`https://prerelease.aihelp.net/console/`
+- `cn_prerelease`：`https://prerelease.aihelpcn.net/console/`
+- `aviagame`、`bilibili`、`aosu`：从 `aihelp-account` MCP 获取
+
 ## local、test与 localhost（本地） 的区别
 
 - 在 AIHelp 语境中，`local` 表示测试环境，不表示本机启动的服务。

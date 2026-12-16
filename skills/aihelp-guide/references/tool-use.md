@@ -83,7 +83,7 @@
 ### aihelp-zentao MCP
 
 - 拉取禅道信息（需求/Bug 的标题、字段、正文、评论、时间线）和正文配图时，优先使用 `aihelp-zentao` MCP，不要先打开禅道网页或用浏览器截图。
-- 禅道需求有钉钉文档时，使用 `chrome-devtools` MCP 复用当前浏览器登录态获取文档内容。
+- 禅道需求有钉钉文档时，使用 `dws` CLI 获取文档内容。
 
 ### aihelp-gitlab MCP
 
@@ -112,3 +112,22 @@
 ### zabbix-mcp
 
 - 查询监控主机、item、trigger、history 时，使用 `zabbix-mcp` MCP。
+
+## 后台登录态
+
+- 测试后台接口时，按 [env-policy.md](env-policy.md) 的后台地址打开对应环境，使用浏览器已有的登录态；未登录时请用户在浏览器登录。
+- 操作前必须先从 `homeLoad` 返回中确认 `accountId`。确认前只打开页面，不调用其他接口，不点击任何操作。
+- `accountId` 为 `98`：`test`、`aihelp`、`aihelpcn`、`intl_prerelease`、`cn_prerelease` 都可以直接操作。
+- `accountId` 不是 `98` 或读不到：视为客户租户，立即停止，查询和修改都不执行。告诉用户当前环境、租户名、租户 ID 和要做的操作，得到明确同意后才能继续；同意只对这一次操作有效。
+- `aviagame`、`bilibili`、`aosu` 是独立部署，任何租户（包括 `98`）都按上一条先确认。
+- 每次操作前重新确认 `accountId`；不同环境的登录态互相独立，要分别确认。
+- 单独调用接口时，请求头带 `appkey`（固定为 `aihelp`）、`nonce`、`timestamp`（毫秒）、`sign`。签名方法：请求参数（GET 取 query，其他取 JSON body）与前三项合并，按 key 排序拼成 `k=v&k=v`，对象和数组的值用紧凑 JSON，末尾直接接上 `md5(appkey + timestamp)`，再取一次小写 md5。
+- 返回 `90023` 表示没有权限，不是登录失效。
+
+## 钉钉
+
+- 钉钉的操作都使用本机 `dws` CLI。
+
+## Apifox
+
+- Apifox 的操作都使用本机 `apifox` CLI。
