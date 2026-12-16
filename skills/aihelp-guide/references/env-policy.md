@@ -9,7 +9,6 @@
 > `cn_prerelease`、`国内预发`、`预发国内` 统一视为 `cn_prerelease`
 > `aviagame`、`欢忻`、`欢欣` 统一视为 `aviagame`
 > `bilibili`、`b站` 统一视为 `bilibili`
-> `ml`、`ML私有化` 统一视为 `ml`
 > `aosu`、`七人科技` 统一视为 `aosu`
 
 ## 默认环境判定
@@ -34,7 +33,6 @@
 - `test`：该仓库在 `aihelp-jenkins`（localjenkins）**最近一次成功构建**的 `branch`。job 解析同 `aihelp-ship` 的 [jenkins-jobs.md](../../aihelp-ship/references/jenkins-jobs.md)。parametrized 用 `jenkins_get_job_builds` 的 `lastSuccessfulBuild`，再 `jenkins_get_build` 读 `parameters.branch`；multibranch 用最近成功的 `{parent}/{branch}` 中的 branch。拿不到就停，不要用日历 `test_MMDD` 猜。
 - `aihelp`、`aihelpcn`、`intl_prerelease`、`cn_prerelease`：默认 `develop`（仓内没有 `develop` 再用 `gitlab_project_get.default_branch`）。**仅当 develop 上的代码与问题现象明显不符**时，才查发布记录：`gitlab_tags_list`，按 `message` 过滤含「正式」、不含「B站」的 tag，按 `message` 里的日期取最新（如同日多条取列表最前），再对照该 tag 的代码。
 - `bilibili`：仓内有 `release_B站` 用它，否则 `release_b`。不符时同样用 tag，`message` 含「B站」。
-- `ml`：`release_ml_cn`
 - `aviagame`：`release_aviagame`
 - `aosu`：`release_aosu`
 

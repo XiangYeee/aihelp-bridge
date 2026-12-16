@@ -58,7 +58,6 @@
 > `cn_prerelease` -> group: `aihelpcn_account`
 > `aviagame` -> group: `new_aviagame_account`
 > `bilibili` -> group: `blibili_account`
-> `ml` -> group: `ml_aliyun_account`
 > `aosu` -> group: `aosu_account`
 
 #### ilocalize / go2global 账号规则
@@ -77,7 +76,6 @@
 > `cn_prerelease` -> `apollo_url`: `https://config.aihelpcn.net`；`env`: `uat`
 > `aviagame` ->`apollo_url`: `aihelp-account`MCP获取； `env`: `pro` 
 > `bilibili` -> `apollo_url`: `aihelp-account`MCP获取；`env`: `pro`
-> `ml` -> `apollo_url`: `aihelp-account`MCP获取；`env`: `pro`
 > `aosu` -> `apollo_url`: `aihelp-account`MCP获取；`env`: `pro`
 
 ### aihelp-zentao MCP
