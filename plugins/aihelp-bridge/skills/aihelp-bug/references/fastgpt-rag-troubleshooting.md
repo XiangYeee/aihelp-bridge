@@ -11,10 +11,15 @@
 
 ## 客诉库查询规则
 
-1. 数据库连接从 account 平台获取：
-   - group：`aihelp_account`
-   - title：`mysql_rpa_slave`
-2. 客诉表固定查 `bs_ticket`，按租户分库：
+1. 先确定问题所在环境，再用 `aihelp-account` MCP 从对应账号组获取数据库连接，只做只读查询：
+   - `aihelp`、`intl_prerelease`：group `aihelp_account`，title `mysql_rpa_slave`
+   - `aihelpcn`、`cn_prerelease`：group `aihelpcn_account`，title `mysql`
+   - `bilibili`：group `blibili_account`，title `mysql`
+   - `aosu`：group `aosu_account`，title `mysql_slave`
+   - `aviagame`：group `new_aviagame_account`，title `mysql`
+   - `test`：使用项目 `test` 配置中的数据库连接
+   - 条目备注要求开通访问权限而当前连不上时，告诉用户，不要改查其他环境的库。
+2. 客诉表固定查 `bs_ticket`，按租户分库。非 `aihelp` 环境先用 `SHOW DATABASES LIKE 'aihelp_ticket%'` 确认实际分库：
    - `accountId = 2`：查 `aihelp_ticket_2.bs_ticket`
    - `accountId = 79`：查 `aihelp_ticket_79.bs_ticket`
    - 其他租户：查 `aihelp_ticket_other.bs_ticket`
@@ -36,14 +41,14 @@
 
 1. 优先按 `ticketId`、短 id、`gameId`、玩家原话、`replyTime/createTime` 在 ELK 中收缩时间窗口。
 2. 先查入口和上游链路：
-   - `logstash-dotnet_web_ticket*`
+   - `logstash-dotnet_web_ticket*`（当前环境没有该索引时，用 `elk_plan` 返回的索引）
    - 重点 service：`aihelp_ticket_webserver`、`internalapi`
    - 常见路径：`/internalapi/chat/aigc`
 3. 再查消费侧真实 FastGPT 调用：
-   - `logstash-dotnet_consumer*`
+   - `logstash-dotnet_consumer*`（当前环境没有该索引时，用 `elk_plan` 返回的索引）
    - 重点 service：`consumer`、`consumer_hash`
    - 关键类：`AigcAppService`
-   - 关键日志：`POST:http://ai-gateway.aihelp.dns:8000/gpt/api/v1/chat/completions`
+   - 关键日志：`POST:` 开头、路径为 `/gpt/api/v1/chat/completions` 的请求，域名以当前环境日志为准
 4. 必须区分以下几类调用，不要把非目标调用当作 gpt-rag 根因：
    - `moduleType=15` 的分类调用
    - `moduleType=27` 的摘要/处理历史调用
@@ -56,8 +61,10 @@
 ## FastGPT detail 重放
 
 1. 使用实际日志中的 `AIHELP-APP-ID` 和 `AIHELP-TEAM-ID` 作为请求 header。
-2. 请求地址：
-   - `https://fastgpt.aihelp.net/api/v1/chat/completions`
+2. 请求地址为当前环境的 FastGPT 地址加 `/api/v1/chat/completions`，必须与日志来自同一环境：
+   - 用 `aihelp-account` MCP 从上面对应的账号组取 title `fastgpt` 的地址；以 `url` 为准，`url` 为空时才看备注。
+   - `intl_prerelease` 取 `aihelp_account` 的 `pre_fastgpt`。
+   - `cn_prerelease`、`test` 的地址从该环境配置中取；取不到就向用户确认，不要用其他环境的地址代替。
 3. 不使用 `Authorization: Bearer ...` 作为本流程默认鉴权方式。
 4. body 基于实际日志原始请求，只改：
    - `detail: true`
@@ -76,7 +83,6 @@
 
 常用路径：
 
-- `/Users/bk/Work/AIHelp/FastGPT`
 - `projects/app/data/app-template/gpt-rag/v*.json`
 - `projects/app/src/pages/api/v1/chat/completions.ts`
 - `projects/app/src/pages/api/aihelp/chat/query-item.ts`

@@ -3,7 +3,8 @@
 ## 需要工作流指导时，读取对应技能
 
 - `aihelp-bug`：用于 bug 排查、根因分析、异常链路核查、证据闭环与排障结论输出。
-- `aihelp-ship`：用于测试发版（test 分支 + localjenkins）与正式上线通知（禅道 + develop MR + 群文案）。本包不含 `aihelp-commit`；发版与构建走 ship，不要找 commit。
+- `aihelp-ship`：用于测试发版（test 分支 + localjenkins），以及判断改动要发布哪些站点。
+- `aihelp-zentao-note`：用于提正式上线的 MR，以及写禅道备注、提测说明和上线备注。
 
 ## MCP使用方法
 - `aihelp-guide` 先做业务环境标准化，再按目标 MCP 工具要求映射成工具环境参数。
@@ -14,15 +15,11 @@
 - 查询运行日志时，使用 `aihelp-elk` MCP。
 - 使用`aihelp-elk` MCP 必须确认好问题时间，按照时间区间搜索，避免返回大量噪音日志。
 
-### aihelp-es MCP
-- 查询业务 Elasticsearch（Cerebro / Kibana console / 直连 ES）时，使用 `aihelp-es` MCP。
-- 应用运行日志仍走 `aihelp-elk`，不要用 `aihelp-es` 查日志。
-
 > #### Service -> Index 对应表
 >
-> 找不到对应索引时自行推断。
+> 此表用于生产环境；查询前先用 `elk_plan` 取当前环境的实际索引，表中没有的服务以 `elk_plan` 返回为准。
 >
-> `customer`, `customer_crm` -> `logstash_dotnet_customer`
+> `customer`, `customer_crm` -> `logstash-dotnet_customer`
 > 
 > `automatic` -> `logstash-dotnet_automatic`
 > 
@@ -37,6 +34,10 @@
 > `autonotification`, `jobcenter`, `etlclickhouse_other`, `etlclickhouse`, `taskcenter_consumer` -> `logstash-dotnet_consumer_other`
 > 
 > `logstash_consumer`, `webhookpush`, `discord_webhook`, `discord_client` -> `logstash-dotnet_consumer_edge`
+
+### aihelp-es MCP
+- 查询业务 Elasticsearch（Cerebro / Kibana console / 直连 ES）时，使用 `aihelp-es` MCP。
+- 应用运行日志仍走 `aihelp-elk`，不要用 `aihelp-es` 查日志。
 
 ### aihelp-db MCP
 - 做数据库查询时，使用 `aihelp-db` MCP；
@@ -97,7 +98,7 @@
 ### aihelp-wiki MCP
 
 - 查询 wiki 时，使用 `aihelp-wiki` MCP。
-- 给出要发布的站点时，按 [publish-sites.md](publish-sites.md) 先读「后端所有服务列表」。
+- 给出要发布的站点时，按 `aihelp-ship` 的 [publish-sites.md](../../aihelp-ship/references/publish-sites.md) 先读「后端所有服务列表」。
 
 ### jumpserver MCP
 
@@ -110,17 +111,6 @@
 ### zabbix-mcp
 
 - 查询监控主机、item、trigger、history 时，使用 `zabbix-mcp` MCP。
-
-## 后台登录态
-
-- 测试后台接口时，按 [env-policy.md](env-policy.md) 的后台地址打开对应环境，使用浏览器已有的登录态；未登录时请用户在浏览器登录。
-- 操作前必须先从 `homeLoad` 返回中确认 `accountId`。确认前只打开页面，不调用其他接口，不点击任何操作。
-- `accountId` 为 `98`：`test`、`aihelp`、`aihelpcn`、`intl_prerelease`、`cn_prerelease` 都可以直接操作。
-- `accountId` 不是 `98` 或读不到：视为客户租户，立即停止，查询和修改都不执行。告诉用户当前环境、租户名、租户 ID 和要做的操作，得到明确同意后才能继续；同意只对这一次操作有效。
-- `aviagame`、`bilibili`、`aosu` 是独立部署，任何租户（包括 `98`）都按上一条先确认。
-- 每次操作前重新确认 `accountId`；不同环境的登录态互相独立，要分别确认。
-- 单独调用接口时，请求头带 `appkey`（固定为 `aihelp`）、`nonce`、`timestamp`（毫秒）、`sign`。签名方法：请求参数（GET 取 query，其他取 JSON body）与前三项合并，按 key 排序拼成 `k=v&k=v`，对象和数组的值用紧凑 JSON，末尾直接接上 `md5(appkey + timestamp)`，再取一次小写 md5。
-- 返回 `90023` 表示没有权限，不是登录失效。
 
 ## 钉钉
 

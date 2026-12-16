@@ -46,19 +46,9 @@
 - ilocalize 语境下的 `local` 表示 ilocalize local 环境；`国际` 表示 ilocalize 国际生产环境。
 - 查询 ilocalize/go2global 环境、账号、项目、数据库、MongoDB、Consul 或配置时，按 ilocalize 独立规则处理，不要套用 AIHelp 国际环境规则。
 
-## 后台地址
-
-- `test`：`https://local.aihelp.net/console/`
-- `aihelp`：`https://aihelp.net/console/`
-- `aihelpcn`：`https://aihelpcn.net/console/`
-- `intl_prerelease`：`https://prerelease.aihelp.net/console/`
-- `cn_prerelease`：`https://prerelease.aihelpcn.net/console/`
-- `aviagame`、`bilibili`、`aosu`：从 `aihelp-account` MCP 获取
-
 ## local、test与 localhost（本地） 的区别
 
 - 在 AIHelp 语境中，`local` 表示测试环境，不表示本机启动的服务。
-- AIHelp 各环境 WebElva/console 后台页面基地址使用对应域名下的 `/console/`，后台接口调用路径使用 `/console/api/...`，例如 `https://local.aihelp.net/console/api/store/googlereview/reviewsstatistics`；不要直接按根路径、裸 `/api` 或 `/console/<controller>` 路径猜测。
 - 只有用户明确提到 `localhost` 接口、本地服务启动，或已经给出本地地址时，才按 `localhost` 处理。
 - 本机启动的 `localhost` WebElva 服务例外，按实际本地服务地址调用，例如 `https://localhost:<port>/`，不要额外拼 `/console/`。
 - 本机启动的 `localhost` 服务通常仍使用 `local/test` 环境配置；WebElva JWT token 从 `localhost` 登录获取或从对应 `local` 环境登录获取，一般可在两边互用。

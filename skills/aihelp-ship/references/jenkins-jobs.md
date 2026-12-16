@@ -15,3 +15,12 @@
 - **禁止** `local_backend_fastgpt`（旧 docker-compose 参数化 job，常与上者同分）。
 - **禁止** `local_backend_aihelp-fastgpt-deps`（依赖构建，不是业务发版）。
 - 触发：`jenkins_trigger_build("local_backend_aihelp-fastgpt/{test_branch}", {})`。
+
+## Server_DotNetCore
+
+```json
+{
+  "job_full_name": "local_backend_dotnetcore_new",
+  "parameters": {"branch": "test_0710", "aaa": ["elva"], "Re_clone": "no"}
+}
+```

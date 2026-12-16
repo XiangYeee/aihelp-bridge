@@ -1,0 +1,4 @@
+interface:
+  display_name: "aihelp-ship"
+  short_description: "AIHelp 测试发版与发布站点判断。合并到 test 分支、提 MR、触发 Jenkins 构建，并判断改动要发哪些站点。"
+  default_prompt: "按 AIHelp 测试发版流程，把当前分支合并到本周 test 分支并构建指定站点。"

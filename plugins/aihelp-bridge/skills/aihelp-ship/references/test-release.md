@@ -1,4 +1,4 @@
-# 配方：测试发版（test-release）
+# 测试发版
 
 **适用**：合并开发分支到 `test_MMDD`、提 MR、自动合并、触发 Jenkins 构建。
 
@@ -11,7 +11,6 @@
 - 「用 test_0709 构建当前服务」
 - 「只提 test MR，不构建」
 - 「只构建，不走 MR」
-
 - 「把 fix/xxx 合到 test_0709 验收」
 
 ## 开发分支（dev）识别
@@ -28,13 +27,13 @@
 
 1. 当前在 `feature/*` 或 `fix/*` → 用当前分支
 2. 当前在 `test_MMDD` → 取本地最近提交的 `feature/*` 或 `fix/*`
-3. 其它 → 用当前分支名
+3. 其它 → 用当前分支名；当前在 `develop`、`master`、`main`、`release*` 时，先向用户确认源分支
 
 ## 门禁
 
 1. 含本地 git 步骤时：必须先 `check-clean`（冲突暂停后的 `resume-mr-push` 除外）。
 2. `mr_merge` 失败 → **禁止** `trigger_build`。
-3. Job 先查 [jenkins-jobs.md](../jenkins-jobs.md)：`Server_DotNetCore` → `local_backend_dotnetcore_new`；`FastGPT` / AIHelp FastGPT → `local_backend_aihelp-fastgpt`（不要用 match_job 的 `best`）。`Server_DotNetCore` 站点必须是 [dotnetcore-sites.md](../dotnetcore-sites.md) 的精确拼写；其它 parametrized 仓库用 `jenkins_match_parameter_choices`。对不上 → **禁止** `trigger_build`。
+3. Job 先查 [jenkins-jobs.md](jenkins-jobs.md)：`Server_DotNetCore` → `local_backend_dotnetcore_new`；`FastGPT` / AIHelp FastGPT → `local_backend_aihelp-fastgpt`（不要用 match_job 的 `best`）。`Server_DotNetCore` 站点必须是 [dotnetcore-sites.md](dotnetcore-sites.md) 的精确拼写；其它 parametrized 仓库用 `jenkins_match_parameter_choices`。对不上 → **禁止** `trigger_build`。
 4. 本地 merge 冲突 → **禁止** `git merge --abort`、**禁止**切回开发分支清场；见下方「冲突处理」。
 
 ## 配方 A：合并 test 分支 + 构建站点
@@ -51,11 +50,11 @@
    → 有则复用 iid；无则 gitlab_mr_create(..., remove_source_branch=true)
 6. MCP gitlab_mr_merge(project, iid, remove_source_branch=true)
    → 失败则停止，不构建；勿在 Agent 层重复重试（MCP 内置退避）
-7. Job：先查 [jenkins-jobs.md](../jenkins-jobs.md)
+7. Job：先查 [jenkins-jobs.md](jenkins-jobs.md)
    - Server_DotNetCore → local_backend_dotnetcore_new（不要用 match_job 的 best）
    - FastGPT / AIHelp FastGPT → local_backend_aihelp-fastgpt（禁止 local_backend_fastgpt）
    - 其它仓库：MCP jenkins_match_job(repository_path=project_path)
-8. 站点：Server_DotNetCore 按 [dotnetcore-sites.md](../dotnetcore-sites.md) 映射；其它 parametrized 仓库 jenkins_match_parameter_choices；FastGPT 无站点参数
+8. 站点：Server_DotNetCore 按 [dotnetcore-sites.md](dotnetcore-sites.md) 映射；其它 parametrized 仓库 jenkins_match_parameter_choices；FastGPT 无站点参数
    → 对不上则停止
 9. 按 build_type 触发 jenkins_trigger_build：
    - Server_DotNetCore → {branch: test_branch, aaa: values, Re_clone: no}
@@ -100,11 +99,11 @@
 ## 配方 B：指定 test 分支构建（无 MR）
 
 ```
-1. Job 先查 [jenkins-jobs.md](../jenkins-jobs.md)；未命中再 jenkins_match_job
+1. Job 先查 [jenkins-jobs.md](jenkins-jobs.md)；未命中再 jenkins_match_job
    - Server_DotNetCore → local_backend_dotnetcore_new
    - FastGPT / AIHelp FastGPT → local_backend_aihelp-fastgpt
 2. build_type=parametrized：
-   - Server_DotNetCore：站点按 [dotnetcore-sites.md](../dotnetcore-sites.md) 映射 → {branch, aaa, Re_clone: no}
+   - Server_DotNetCore：站点按 [dotnetcore-sites.md](dotnetcore-sites.md) 映射 → {branch, aaa, Re_clone: no}
    - 其它仓库：jenkins_match_parameter_choices → {branch, site, ACTION: build}
 3. build_type=multibranch（含 FastGPT）：
    - trigger_build("{parent_job}/test_0709", {})
@@ -160,5 +159,5 @@ python3 <aihelp-ship>/scripts/git_local.py resume-mr-push --user <gitlab用户�
 | 本地 merge 冲突 | **不 abort**；Agent 先自动解 → 必要时等人 → `resume-mr-push` |
 | 用户处理完后继续 | `merge-status` 确认干净 → `resume-mr-push` → 续 MR/Jenkins |
 | MR merge 失败 | 不触发 Jenkins |
-| 站点名对不上 / `project_dir.txt whether this item exists` | 未用 [dotnetcore-sites.md](../dotnetcore-sites.md) 精确拼写（如 `jobcenter`→`JobCenter`）。改完只补未成功站点 |
+| 站点名对不上 / `project_dir.txt whether this item exists` | 未用 [dotnetcore-sites.md](dotnetcore-sites.md) 精确拼写（如 `jobcenter`→`JobCenter`）。改完只补未成功站点 |
 | MCP 未连接 | 检查宿主 MCP 是否已连接 |
