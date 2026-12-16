@@ -13,7 +13,6 @@ description: AIHelp ZenTao delivery note generator. Pushes the current feature b
 2. **目标主线分支解析规则**（用户明确指定时优先使用用户指定的目标分支）：
    - 国际 / 国内常规迭代：`develop`（仓库无 `develop` 时取默认分支）。
    - B 站私有化：`release_B站`（无则 `release_b`）。
-   - ML 私有化：`release_ml_cn`。
    - 欢忻私有化：`release_aviagame`。
    - 七人科技私有化：`release_aosu`。
 3. **上线站点必须核对 Wiki**：给出上线站点前，必须用 `aihelp-wiki` 读取 page_id `12908998`（「后端所有服务列表」），按实际改动命中的工程列出准确站点名；「需要.net8环境」这类全站常态说明不再输出，仅在「更新须知」存在其他特殊注意事项时一并附上。
