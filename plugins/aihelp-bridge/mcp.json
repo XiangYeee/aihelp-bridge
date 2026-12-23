@@ -7,10 +7,7 @@
       "url": "http://${AIHELP_MCP_HOST}:18101/mcp"
     },
     "aihelp-account": {
-      "url": "http://${AIHELP_MCP_HOST}:18102/mcp",
-      "headers": {
-        "Authorization": "Basic ${AIHELP_MCP_BASIC}"
-      }
+      "url": "http://${AIHELP_MCP_HOST}:18102/mcp"
     },
     "aihelp-wiki": {
       "url": "http://${AIHELP_MCP_HOST}:18103/mcp",
@@ -37,10 +34,7 @@
       }
     },
     "aihelp-elk": {
-      "url": "http://${AIHELP_MCP_HOST}:18107/mcp",
-      "headers": {
-        "Authorization": "Basic ${AIHELP_MCP_BASIC}"
-      }
+      "url": "http://${AIHELP_MCP_HOST}:18107/mcp"
     },
     "aihelp-db": {
       "url": "http://${AIHELP_MCP_HOST}:18108/mcp"
@@ -58,10 +52,7 @@
       }
     },
     "aihelp-es": {
-      "url": "http://${AIHELP_MCP_HOST}:18112/mcp",
-      "headers": {
-        "Authorization": "Basic ${AIHELP_MCP_BASIC}"
-      }
+      "url": "http://${AIHELP_MCP_HOST}:18112/mcp"
     }
   }
 }

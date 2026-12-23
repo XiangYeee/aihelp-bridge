@@ -11,7 +11,7 @@
 
 ## 客诉库查询规则
 
-1. 先确定问题所在环境，再用 `aihelp-account` MCP 从对应账号组获取数据库连接，只做只读查询：
+1. 先确定问题所在环境，再用 `aihelp-account` MCP 从对应账号组取条目的地址和端口，把环境名、条目名（title）、地址和端口传给 `aihelp-db` MCP，只做只读查询：
    - `aihelp`、`intl_prerelease`：group `aihelp_account`，title `mysql_rpa_slave`
    - `aihelpcn`、`cn_prerelease`：group `aihelpcn_account`，title `mysql`
    - `bilibili`：group `blibili_account`，title `mysql`

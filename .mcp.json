@@ -10,9 +10,6 @@
     },
     "aihelp-account": {
       "url": "http://${AIHELP_MCP_HOST}:18102/mcp",
-      "headers": {
-        "Authorization": "Basic ${AIHELP_MCP_BASIC}"
-      },
       "type": "http"
     },
     "aihelp-wiki": {
@@ -45,9 +42,6 @@
     },
     "aihelp-elk": {
       "url": "http://${AIHELP_MCP_HOST}:18107/mcp",
-      "headers": {
-        "Authorization": "Basic ${AIHELP_MCP_BASIC}"
-      },
       "type": "http"
     },
     "aihelp-db": {
@@ -70,9 +64,6 @@
     },
     "aihelp-es": {
       "url": "http://${AIHELP_MCP_HOST}:18112/mcp",
-      "headers": {
-        "Authorization": "Basic ${AIHELP_MCP_BASIC}"
-      },
       "type": "http"
     }
   }

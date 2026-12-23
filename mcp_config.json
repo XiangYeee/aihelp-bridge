@@ -22,19 +22,11 @@
     },
     "aihelp-account": {
       "url": "http://${AIHELP_MCP_HOST}:18102/mcp",
-      "headers": {
-        "Authorization": "Basic ${AIHELP_MCP_BASIC}"
-      },
       "variables": [
         {
           "name": "AIHELP_MCP_HOST",
           "title": "AIHelp MCP Host",
           "description": "MCP 网关主机名或 IP，不要写 http:// 和端口。向同事或内部文档索取。"
-        },
-        {
-          "name": "AIHELP_MCP_BASIC",
-          "title": "AIHelp MCP Basic",
-          "description": "account/wiki/jenkins/zentao/elk/es 的 HTTP Basic。执行 echo -n 'user:password' | base64，只填 Base64，不要加 Basic 前缀。"
         }
       ]
     },
@@ -52,7 +44,7 @@
         {
           "name": "AIHELP_MCP_BASIC",
           "title": "AIHelp MCP Basic",
-          "description": "account/wiki/jenkins/zentao/elk/es 的 HTTP Basic。执行 echo -n 'user:password' | base64，只填 Base64，不要加 Basic 前缀。"
+          "description": "wiki/jenkins/zentao 的 HTTP Basic。执行 echo -n 'user:password' | base64，只填 Base64，不要加 Basic 前缀。"
         }
       ]
     },
@@ -88,7 +80,7 @@
         {
           "name": "AIHELP_MCP_BASIC",
           "title": "AIHelp MCP Basic",
-          "description": "account/wiki/jenkins/zentao/elk/es 的 HTTP Basic。执行 echo -n 'user:password' | base64，只填 Base64，不要加 Basic 前缀。"
+          "description": "wiki/jenkins/zentao 的 HTTP Basic。执行 echo -n 'user:password' | base64，只填 Base64，不要加 Basic 前缀。"
         }
       ]
     },
@@ -106,25 +98,17 @@
         {
           "name": "AIHELP_MCP_BASIC",
           "title": "AIHelp MCP Basic",
-          "description": "account/wiki/jenkins/zentao/elk/es 的 HTTP Basic。执行 echo -n 'user:password' | base64，只填 Base64，不要加 Basic 前缀。"
+          "description": "wiki/jenkins/zentao 的 HTTP Basic。执行 echo -n 'user:password' | base64，只填 Base64，不要加 Basic 前缀。"
         }
       ]
     },
     "aihelp-elk": {
       "url": "http://${AIHELP_MCP_HOST}:18107/mcp",
-      "headers": {
-        "Authorization": "Basic ${AIHELP_MCP_BASIC}"
-      },
       "variables": [
         {
           "name": "AIHELP_MCP_HOST",
           "title": "AIHelp MCP Host",
           "description": "MCP 网关主机名或 IP，不要写 http:// 和端口。向同事或内部文档索取。"
-        },
-        {
-          "name": "AIHELP_MCP_BASIC",
-          "title": "AIHelp MCP Basic",
-          "description": "account/wiki/jenkins/zentao/elk/es 的 HTTP Basic。执行 echo -n 'user:password' | base64，只填 Base64，不要加 Basic 前缀。"
         }
       ]
     },
@@ -176,19 +160,11 @@
     },
     "aihelp-es": {
       "url": "http://${AIHELP_MCP_HOST}:18112/mcp",
-      "headers": {
-        "Authorization": "Basic ${AIHELP_MCP_BASIC}"
-      },
       "variables": [
         {
           "name": "AIHELP_MCP_HOST",
           "title": "AIHelp MCP Host",
           "description": "MCP 网关主机名或 IP，不要写 http:// 和端口。向同事或内部文档索取。"
-        },
-        {
-          "name": "AIHELP_MCP_BASIC",
-          "title": "AIHelp MCP Basic",
-          "description": "account/wiki/jenkins/zentao/elk/es 的 HTTP Basic。执行 echo -n 'user:password' | base64，只填 Base64，不要加 Basic 前缀。"
         }
       ]
     }

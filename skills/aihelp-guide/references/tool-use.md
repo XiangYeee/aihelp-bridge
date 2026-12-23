@@ -9,7 +9,7 @@
 ## MCP使用方法
 - `aihelp-guide` 先做业务环境标准化，再按目标 MCP 工具要求映射成工具环境参数。
 - 禁止把业务环境字符串直接原样传给 MCP；必须先完成工具环境映射。
-- 同一个业务环境在不同 MCP 中，`env`、`group`、`apollo_url` 可能不同，必须分别确认。
+- 同一个业务环境在不同 MCP 中，`env`、`group` 可能不同，必须分别确认。
 
 ### aihelp-elk MCP
 - 查询运行日志时，使用 `aihelp-elk` MCP。
@@ -42,15 +42,21 @@
 ### aihelp-db MCP
 - 做数据库查询时，使用 `aihelp-db` MCP；
 - 使用 `test` 配置的环境，如果任务依赖数据库连接信息，直接通过项目`test`环境配置调用`aihelp-apollo mcp`获取配置。
-- 非 `test` 配置的环境中的数据库 Apollo 值通常是环境内 DNS 或内网地址，默认当前机器不可连通，需要使用`aihelp-account mcp`获取数据库连接地址。
+- 非 `test` 配置的环境中的数据库 Apollo 值通常是环境内 DNS 或内网地址，默认当前机器不可连通，需要按 `aihelp-account` 条目连接：
+  1. 用 `aihelp-account` MCP 找到对应环境的数据库条目，从备注取地址和端口。
+  2. `connection` 传 `env`（环境名）、`account`（条目名）、`host`、`port`、`database`，账号密码由服务端读取。
+- `test` 环境的数据库已在 `aihelp-account` 登记时，也按条目连接；未登记的，`connection` 传 `env`、`host`、`port`、`user`、`password`、`database`。
+- 返回 `status=needs_rewrite` 时，按 `hint` 修改查询后重新提交；返回 `warning` 时，优先缩小查询范围。
+- 非 `test` 环境的密码、密钥字段脱敏显示，这些字段直接按字段名查询；查配置表时，配置名和配置值两个字段一起查。
 
 > `aihelp_ticket_stats_sharding`分表在`mariadb_slave`库。
 >
 > `bs_ticket`分表在`mysql_rpa_slave`/`mysql`库
 
 ### aihelp-account MCP
-- 查询环境账号或凭据时，使用 `aihelp-account` MCP。
-- 如果读取出来的账号是`姓名全拼`，密码是` 同wiki密码`，就读取环境变量`AGENT_AIHELP_BASIC_USER`和`AGENT_AIHELP_BASIC_PASS`。
+- 查询环境的条目名、地址、端口和用户名时，使用 `aihelp-account` MCP；`test` 环境同时返回密码。
+- 登录需要密码而条目没有返回时，请用户自己登录。
+- 如果读取出来的账号是`姓名全拼`，密码（`password` 或 `password_note`）是`同wiki密码`，表示使用个人账号登录；需要自行登录平台时，读取环境变量`AGENT_AIHELP_BASIC_USER`和`AGENT_AIHELP_BASIC_PASS`。
 
 > `test` -> group: `local_account`
 > `aihelp` -> group: `aihelp_account`
@@ -70,14 +76,8 @@
 ### aihelp-apollo MCP
 - 查询 Apollo 配置时，使用 `aihelp-apollo` MCP。
 
-> `test` -> `apollo_url`: 项目 `test` 配置中的 Apollo Portal；`env`: `test`
-> `aihelp` -> `apollo_url`: `https://config.aihelp.net`；`env`: `pro`
-> `intl_prerelease` -> `apollo_url`: `https://config.aihelp.net`；`env`: `uat`
-> `aihelpcn` -> `apollo_url`: `https://config.aihelpcn.net`；`env`: `pro`
-> `cn_prerelease` -> `apollo_url`: `https://config.aihelpcn.net`；`env`: `uat`
-> `aviagame` ->`apollo_url`: `aihelp-account`MCP获取； `env`: `pro` 
-> `bilibili` -> `apollo_url`: `aihelp-account`MCP获取；`env`: `pro`
-> `aosu` -> `apollo_url`: `aihelp-account`MCP获取；`env`: `pro`
+- `env` 直接传标准化后的环境名：`test`、`aihelp`、`intl_prerelease`、`aihelpcn`、`cn_prerelease`、`aviagame`、`bilibili`、`aosu`，地址和登录由服务端处理。
+- 非 `test` 环境的密码、密钥脱敏显示；核对不同环境的配置是否一致时，使用 `apollo_compare_key_between_envs`。
 
 ### aihelp-zentao MCP
 
