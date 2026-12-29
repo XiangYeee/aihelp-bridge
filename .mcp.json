@@ -6,10 +6,16 @@
     },
     "aihelp-apollo": {
       "url": "http://${AIHELP_MCP_HOST}:18101/mcp",
+      "headers": {
+        "Authorization": "Basic ${AIHELP_MCP_BASIC}"
+      },
       "type": "http"
     },
     "aihelp-account": {
       "url": "http://${AIHELP_MCP_HOST}:18102/mcp",
+      "headers": {
+        "Authorization": "Basic ${AIHELP_MCP_BASIC}"
+      },
       "type": "http"
     },
     "aihelp-wiki": {
@@ -42,10 +48,16 @@
     },
     "aihelp-elk": {
       "url": "http://${AIHELP_MCP_HOST}:18107/mcp",
+      "headers": {
+        "Authorization": "Basic ${AIHELP_MCP_BASIC}"
+      },
       "type": "http"
     },
     "aihelp-db": {
       "url": "http://${AIHELP_MCP_HOST}:18108/mcp",
+      "headers": {
+        "Authorization": "Basic ${AIHELP_MCP_BASIC}"
+      },
       "type": "http"
     },
     "jumpserver": {
@@ -64,6 +76,9 @@
     },
     "aihelp-es": {
       "url": "http://${AIHELP_MCP_HOST}:18112/mcp",
+      "headers": {
+        "Authorization": "Basic ${AIHELP_MCP_BASIC}"
+      },
       "type": "http"
     }
   }
